@@ -1,33 +1,53 @@
 # Ammar Yasser Rakha
 
-**Data Engineer and Lecturer, based in Dubai, UAE**
+**Data Engineer · Dubai, UAE**
 
-I build databases and the pipelines that collect, clean and move data for analytics and AI projects. I also teach calculus to university students, and I am the founder of [RakTech Sports](https://rakha369.github.io/projects/raktech-sports/), a sports performance and video analysis company.
+I build data pipelines and warehouses with Python and SQL: collect the data, check its quality, model it, and deliver tables that analysts and AI projects can use.
 
 [Portfolio](https://rakha369.github.io) · [LinkedIn](https://www.linkedin.com/in/ammar-rakha/) · [Resume](https://rakha369.github.io/assets/Ammar_Rakha_CV.pdf)
 
-### Featured work
+## Featured project: [Hoops Data Pipeline](https://github.com/rakha369/hoops-data-pipeline)
 
-| Project | What it is |
+[![pipeline](https://github.com/rakha369/hoops-data-pipeline/actions/workflows/pipeline.yml/badge.svg)](https://github.com/rakha369/hoops-data-pipeline/actions/workflows/pipeline.yml)
+
+An end-to-end batch pipeline that turns 69 seasons of professional basketball results into a DuckDB warehouse.
+
+```mermaid
+flowchart LR
+    A[Source CSV] --> B[(Raw)]
+    B --> Q{10 quality checks}
+    Q -->|fail| X[Stop the run]
+    Q -->|pass| S[Staging]
+    S --> C[(Star schema)]
+    C --> M[(Marts)]
+    M --> O[JSON and Parquet]
+```
+
+- **Scale:** 126,314 raw rows modelled into 63,157 games
+- **Quality:** 10 SQL checks, and one failure stops the run
+- **Modelling:** staging layer, star schema (`fct_game`, `dim_franchise`, `dim_season`) and 5 marts
+- **Automation:** tests and a full run on every push and every week, with GitHub Actions
+
+## Tools
+
+| Area | Tools |
 |---|---|
-| [Hoops Data Pipeline](https://github.com/rakha369/hoops-data-pipeline) | Batch pipeline that turns 69 seasons of pro basketball results (63,157 games) into a tested DuckDB warehouse, with 10 data quality checks and CI. |
-| [BanGaea](https://github.com/rakha369/BanGaea) | Crop recommendation with scikit-learn, from soil and weather data. 2nd place, Orange Digital Center Egypt final ML project, 2022. |
-| [AI training projects](https://github.com/rakha369/Instant-Training-) | Notebooks on fire detection, face detection, facial expressions, movie recommendations and tweet sentiment. |
-| [Portfolio website](https://github.com/rakha369/rakha369.github.io) | My bilingual site in English and Arabic, generated with Python. |
+| Languages | Python, SQL |
+| Databases and warehouses | DuckDB, PostgreSQL, MySQL |
+| Pipelines and quality | ETL, dimensional modelling, SQL data checks, pytest, GitHub Actions |
+| Analytics | Power BI, pandas, Parquet |
+| AI | machine learning, NLP, LLMs, RAG |
+| Cloud | Google Cloud |
 
-### Tools
+## More work
 
-- **Data:** Python, SQL, DuckDB, PostgreSQL, MySQL, Power BI
-- **AI:** machine learning, NLP, LLMs, RAG, computer vision
-- **Other:** GitHub Actions, Google Cloud, Arduino and IoT
+- [BanGaea](https://github.com/rakha369/BanGaea): crop recommendation from soil and weather data with pandas and scikit-learn. 2nd place, Orange Digital Center Egypt final ML project, 2022.
+- [AI training notebooks](https://github.com/rakha369/Instant-Training-): computer vision, NLP and recommender systems.
 
-### Research
+## Background
 
-MSc in Computer Engineering, Mansoura University. Thesis: *Using Large Language Models for PCB Design Generation and Agentic AI in Workflow Automation*.
-
-### Selected awards
-
-- Best Graduation Project, Egyptian Engineers Syndicate, among 600+ teams ([DG Collar](https://rakha369.github.io/projects/dg-collar/))
-- 1st place, Eduvation Catalyst 2024, among 40+ MENA startups ([NaFees AI](https://rakha369.github.io/projects/nafees-ai/))
-- 1st place, Ministry of Youth and Sports Incubator, among 90+ startups ([RakTech Sports](https://rakha369.github.io/projects/raktech-sports/))
-- 1st place, NASA Space Apps Mansoura 2021 ([Sheblanga](https://rakha369.github.io/projects/sheblanga/))
+- **MSc in Computer Engineering** (in progress), Mansoura University. Thesis on LLMs for PCB design generation and agentic AI in workflow automation.
+- **BEng in Electronics and Communications Engineering**, Mansoura University, 2024.
+- **Business Intelligence training, ITI**, 2023: end-to-end BI solutions with SQL, ETL and Power BI.
+- **Data science training, Orange Digital Center Egypt**, 2022: 1 of 60 selected from 3,000+ applicants.
+- I also teach calculus to university students, and I am the founder of [RakTech Sports](https://rakha369.github.io/projects/raktech-sports/).
