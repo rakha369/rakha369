@@ -12,16 +12,9 @@ I'm Ammar Yasser Rakha, a data engineer in Dubai, UAE. I build data pipelines an
 
 An end-to-end batch pipeline that turns 69 seasons of professional basketball results into a DuckDB warehouse.
 
-```mermaid
-flowchart LR
-    A[Source CSV] --> B[(Raw)]
-    B --> Q{10 quality checks}
-    Q -->|fail| X[Stop the run]
-    Q -->|pass| S[Staging]
-    S --> C[(Star schema)]
-    C --> M[(Marts)]
-    M --> O[JSON and Parquet]
-```
+<p align="center">
+  <img src="assets/pipeline.svg" alt="Pipeline steps: source CSV, raw layer, 10 quality checks that stop the run on failure, staging, star schema, marts, and exports to JSON and Parquet" width="100%">
+</p>
 
 - **Scale:** 126,314 raw rows modelled into 63,157 games
 - **Quality:** 10 SQL checks, and one failure stops the run
